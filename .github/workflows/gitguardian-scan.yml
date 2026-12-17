@@ -1,0 +1,20 @@
+name: GitGuardian
+
+# Turns on the shared GitGuardian secret scan (ourlifeloop/.github) for this repo.
+# Pushes get an early scan; pull requests get a full scan of every commit they would
+# merge. Make the check "GitGuardian / secret scan (pull_request)" required.
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  gitguardian:
+    name: GitGuardian
+    uses: ourlifeloop/.github/.github/workflows/gitguardian.yml@main
+    secrets:
+      GITGUARDIAN_API_KEY: ${{ secrets.GITGUARDIAN_API_KEY }}
